@@ -95,17 +95,17 @@ clearRAM:
 		inx
 		bne @1
 
-	;|-------------------------------
-	;| ✨ Funky C shit ✨
-	;|
-	;| I'm still of the opinion that while it would've been a bigger hurdle
-	;| the first few months, development would be faster purely with assembly.
-
 setOamShadow:
 	ldx #$00
 	stx oamshadow
 	ldy #$06
 	sty oamshadow+1	
+
+	;|-------------------------------
+	;| ✨ Funky C shit ✨
+	;|
+	;| I'm still of the opinion that while it would've been a bigger hurdle
+	;| the first few months, development would be faster purely with assembly.
 
 clearBSS:
 	; Clearing BSS segment.

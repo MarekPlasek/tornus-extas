@@ -1,15 +1,17 @@
 	.import popa
-	.importzp c_sp, nmiflags, oamshadow
+	.importzp c_sp, nmiflags
 	.export _ppuWaitVsync, _ppuLoadSprite, _ppuWaitNmi
+	.exportzp oamshadowptr
 
 .segment "ZEROPAGE"
 spriteptr: .res 2
 spriteindex: .res 1
+oamshadowptr: .res 2
 
 .segment "CODE"
 _resetOAMShadowOffset:
 	lda #0
-	sta oamshadow
+	sta oamshadowptr
 	rts
 
 _ppuWaitVsync:
@@ -37,9 +39,9 @@ _ppuLoadSprite:
 	asl a ; multiply A by 4
 
 	@calculateFinalDestination:
-		cmp oamshadow
+		cmp oamshadowptr
 		beq @calculated
-		inc oamshadow
+		inc oamshadowptr
 		jmp @calculateFinalDestination
 
 	@calculated:
@@ -56,7 +58,7 @@ _ppuLoadSprite:
 		ldy #0
 		@1:
 			lda (spriteptr),y
-			sta (oamshadow),y
+			sta (oamshadowptr),y
 			iny
 			cpy #$04
 			bcc @1

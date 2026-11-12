@@ -2,13 +2,25 @@
 #include "graphics/ppu.h"
 
 void main() {
-	unsigned char plr_top[] = {0x1F, 0x04, 0x07, 0x1A};
-	unsigned char plr_bottom[] = {0x27, 0x14, 0x07, 0x1A};
+	unsigned char pad;
+	unsigned char xPos = 0;
+	unsigned char yPos = 0;
 
-	ppuLoadSprite(&plr_top, 1);	
-	ppuLoadSprite(&plr_bottom, 2);
+	unsigned char plr_top[] = {0x00, 0x04, 0x07, 0x00};
+
 
 	while (1) {
 		ppuWaitNmi();
+		plr_top[0] = xPos;
+		plr_top[1] = yPos;
+		ppuLoadSprite(&plr_top, 1);	
+		
+		pad = readJoypadOne();
+		
+		if (pad == 0x08) {
+			xPos--;
+		} else if (pad == 0x04) {
+			xPos++;
+		}
 	}
 }

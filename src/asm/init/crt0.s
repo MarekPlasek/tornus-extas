@@ -5,7 +5,8 @@
 	.export _exit,__STARTUP__:absolute=1,start
 	.import push0,popa,popax,_main,zerobss,copydata,_ppuWaitVsync,irq
 	.import fallbackPalettes
-	.exportzp oamshadow
+	.importzp oamshadowptr
+	.exportzp player_x, player_y, joypad_one
 
 ; Linker generated symbols
 	.import         __RAM_START__, __RAM_SIZE__
@@ -14,7 +15,6 @@
 	.import         __CODE_LOAD__,__CODE_RUN__, __CODE_SIZE__
 	.import         __RODATA_LOAD__,__RODATA_RUN__, __RODATA_SIZE__
 
-	.importzp _PAD_STATE, _PAD_STATET
 	.include "zeropage.inc"
 
 PPU_CTRL=$2000
@@ -27,7 +27,9 @@ DMC_FREQ=$4010
 APU_CTRL2=$4017
 
 .segment "ZEROPAGE"
-oamshadow: .res 2
+player_x: .res 1
+player_y: .res 1
+joypad_one: .res 1
 
 .segment "STARTUP"
 
@@ -59,8 +61,8 @@ clearVRAM:
 
 	@loop:
 		stx PPU_ADDR
-		sty PPU_ADDR
-		sta PPU_DATA
+		sty PPU_ADDR ; Load address to be zeroed into PPU_ADDR
+		sta PPU_DATA ; Write a $00
 	
 		iny
 		bne @loop
@@ -97,9 +99,9 @@ clearRAM:
 
 setOamShadow:
 	ldx #$00
-	stx oamshadow
+	stx oamshadowptr
 	ldy #$06
-	sty oamshadow+1	
+	sty oamshadowptr+1	
 
 	;|-------------------------------
 	;| ✨ Funky C shit ✨

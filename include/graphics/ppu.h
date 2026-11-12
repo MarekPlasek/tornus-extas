@@ -12,6 +12,6 @@
 	void ppuWaitVsync();
 	void ppuWaitNmi();
 
-	void __fastcall__ ppuLoadSprite(unsigned int* data, unsigned char index);
+	void __fastcall__ ppuLoadSprite(unsigned char* data, unsigned char index);
 	void __fastcall__ resetOAMShadowOffset();
 #endif

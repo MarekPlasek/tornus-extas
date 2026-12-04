@@ -21,6 +21,7 @@ PPU_CTRL=$2000
 PPU_MASK=$2001
 PPU_STATUS=$2002
 PPU_OAM_ADDR=$2003
+PPU_SCROLL=$2005
 PPU_ADDR=$2006
 PPU_DATA=$2007
 DMC_FREQ=$4010
@@ -102,6 +103,17 @@ setOamShadow:
 	stx oamshadowptr
 	ldy #$06
 	sty oamshadowptr+1	
+
+setPPUsettings:
+	lda #%10000000
+
+resetPPUscroll:
+	stx PPU_SCROLL
+	stx PPU_SCROLL
+
+setSprite0:
+	lda #8
+	sta $0603
 
 	;|-------------------------------
 	;| ✨ Funky C shit ✨

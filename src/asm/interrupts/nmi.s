@@ -1,41 +1,41 @@
+	.import ppuScroll, nt_testpattern
 	.export nmi
-	.exportzp nmiflags
+	.importzp oamshadowptr, ppupacket_ptr  
+	.exportzp nmiRunning
 
 .segment "ZEROPAGE"
-intera:		.res 1
-interx:		.res 1
-intery:		.res 1
-procstatus:	.res 1
-nmiflags:	.res 2
+vramUpdateReady:	.res 1
+nmiRunning:			.res 2
 
 .segment "CODE"
 
 nmi:
-	; Backup CPU registers
-	sta intera
-	stx interx
-	sty intery
-	
-	php
-	pla
-	sta procstatus
-
-	lda #$01
-	sta nmiflags ; Mark NMI as running
+	ldx #$01
+	stx nmiRunning ; Mark NMI as running
 
 	; OAM copy
-	lda nmiflags+1 ; 0
-	sta $2003 ; OAMADDR
-	lda #$06
+	dex
+	stx $2003 ; OAMADDR
+	lda oamshadowptr+1
 	sta $4014 ; OAMDMA
+
+	; PPU packet processing
+	; not here for now
+
+	; Test pattern drawing
+	ldy #0
+	lda $2002
+	lda #$20
+	sta $2006
+	sty $2006
+	@background_draw_1:
+		lda nt_testpattern,y
+		sta $2007
+		iny
+		cpy #$FF
+		bne @background_draw_1
 	
-	; Restore CPU registers
-	lda intera
-	ldx interx
-	ldy intery
+	ldy #0
 
-	lda procstatus
-	pha
-	plp
-
-	rti
+	@done:
+		rti

@@ -22,6 +22,8 @@ nmi:
 	; sta joypad_one 
 	; ??? + 3 cycles
 
+	lda #06
+	sta $4014
 
 	; Test pattern drawing
 	lda #<nt_testpattern
@@ -65,7 +67,7 @@ nmi:
 	@resetNametableOffset:
 		ldy #0
 		sty nametableOffset+1
-	
+
 	@done:
 		lda #$00
 		sta $2005

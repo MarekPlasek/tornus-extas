@@ -59,7 +59,8 @@ initPPU:
 
 clearVRAM:
 	ldy #$00
-
+	lda PPU_STATUS
+	
 	@loop:
 		stx PPU_ADDR
 		sty PPU_ADDR ; Load address to be zeroed into PPU_ADDR
@@ -99,8 +100,6 @@ clearRAM:
 		bne @1
 
 setOamShadow:
-	ldx #$00
-	stx oamshadowptr
 	ldy #$06
 	sty oamshadowptr+1	
 

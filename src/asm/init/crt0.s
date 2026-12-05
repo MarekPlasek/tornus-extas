@@ -142,6 +142,11 @@ enableRendering:
 letsRoll:
 	jmp _main
 
+; Including any assembly libraries
+.segment "CODE"
+
+.include "../../../lib/famistudio/famistudio_ca65.s"
+
 ; The MIT License (MIT)
 ; Copyright (c) 2018 Doug Fraker
 ; www.nesdoug.com

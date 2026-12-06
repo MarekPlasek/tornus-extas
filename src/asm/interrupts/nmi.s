@@ -1,4 +1,4 @@
-	.import _readJoypadOne, nt_testpattern
+	.import _readJoypadOne, famistudio_update, nt_testpattern
 	.export nmi
 	.importzp oamshadowptr, ppupacket_ptr, joypad_one 
 	.exportzp nmiRunning
@@ -22,6 +22,8 @@ nmi:
 	; sta joypad_one 
 	; ??? + 3 cycles
 
+	jsr famistudio_update
+	
 	lda #06
 	sta $4014
 

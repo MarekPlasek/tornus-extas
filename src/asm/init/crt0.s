@@ -6,7 +6,7 @@
 	.import push0,popa,popax,_main,zerobss,copydata,_ppuWaitVsync,irq
 	.import fallbackPalettes
 	.importzp oamshadowptr
-	.exportzp player_x, player_y, joypad_one
+	.exportzp player_x, _player_x:=player_x, player_y, _player_y:=player_y, joypad_one, _joypad_one:=joypad_one
 
 ; Linker generated symbols
 	.import         __RAM_START__, __RAM_SIZE__
@@ -146,6 +146,8 @@ letsRoll:
 .segment "CODE"
 
 .include "../../../lib/famistudio/famistudio_ca65.s"
+
+.segment "RAM"
 
 ; The MIT License (MIT)
 ; Copyright (c) 2018 Doug Fraker

@@ -11,6 +11,12 @@ nametablePtr: .res 2
 .segment "CODE"
 
 nmi:
+	pha
+	txa
+	pha
+	tya
+	pha
+
 	ldx #$01
 	stx nmiRunning ; Mark NMI as running ; 5 cycles
 	
@@ -18,9 +24,17 @@ nmi:
 	; TODO: Rewrite in assembly, controller input needs to be read
 	; in vblank and we only have so many cycles to spare
 	
-	; jsr _readJoypadOne
-	; sta joypad_one 
-	; ??? + 3 cycles
+	lda #1
+	sta $4016
+	sta joypad_one
+	lsr a
+	sta $4016
+
+	@controller_loop:
+		lda $4016
+		lsr a
+		rol joypad_one
+		bcc @controller_loop
 
 	jsr famistudio_update
 	
@@ -74,4 +88,11 @@ nmi:
 		lda #$00
 		sta $2005
 		sta $2005 ; Replace with scroll values later
+	
+		pla
+		tay
+		pla
+		tax
+		pla
+
 		rti

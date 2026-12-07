@@ -83,7 +83,7 @@
 ;======================================================================================================================
 
 .define FAMISTUDIO_CA65_ZP_SEGMENT   ZEROPAGE
-.define FAMISTUDIO_CA65_RAM_SEGMENT  BSS
+.define FAMISTUDIO_CA65_RAM_SEGMENT  HEAP
 .define FAMISTUDIO_CA65_CODE_SEGMENT CODE
 
 ;======================================================================================================================
@@ -96,29 +96,29 @@
 ;======================================================================================================================
 
 ; Konami VRC6 (2 extra square + saw)
-; FAMISTUDIO_EXP_VRC6          = 1
+FAMISTUDIO_EXP_VRC6          = 0
 
 ; Rainbow-Net (homebrew clone of VRC6)
-; FAMISTUDIO_EXP_RAINBOW       = 1
+FAMISTUDIO_EXP_RAINBOW       = 0
 
 ; Konami VRC7 (6 FM channels)
-; FAMISTUDIO_EXP_VRC7          = 1 
+FAMISTUDIO_EXP_VRC7          = 0 
 
 ; Nintendo MMC5 (2 extra squares, extra DPCM not supported)
-; FAMISTUDIO_EXP_MMC5          = 1 
+FAMISTUDIO_EXP_MMC5          = 0 
 
 ; Sunsoft S5B (2 extra squares, advanced features not supported.)
-; FAMISTUDIO_EXP_S5B           = 1 
+FAMISTUDIO_EXP_S5B           = 0 
 
 ; Famicom Disk System (extra wavetable channel)
-; FAMISTUDIO_EXP_FDS           = 1 
+FAMISTUDIO_EXP_FDS           = 0 
 
 ; Namco 163 (between 1 and 8 extra wavetable channels) + number of channels.
-; FAMISTUDIO_EXP_N163          = 1 
-; FAMISTUDIO_EXP_N163_CHN_CNT  = 4
+FAMISTUDIO_EXP_N163          = 0 
+FAMISTUDIO_EXP_N163_CHN_CNT  = 0
 
 ; EPSM (Expansion Port Sound Module)
-; FAMISTUDIO_EXP_EPSM          = 1
+; FAMISTUDIO_EXP_EPSM          = 0
 ; Fine-tune control for enabling specific channels
 ; Default values for the channels are to enable all channels.
 ; FAMISTUDIO_EXP_EPSM_SSG_CHN_CNT     = 3
@@ -147,10 +147,10 @@ FAMISTUDIO_CFG_PAL_SUPPORT   = 1
 ; FAMISTUDIO_CFG_SFX_STREAMS   = 2
 
 ; Blaarg's smooth vibrato technique. Eliminates phase resets ("pops") on square channels. 
-; FAMISTUDIO_CFG_SMOOTH_VIBRATO = 1
+FAMISTUDIO_CFG_SMOOTH_VIBRATO = 0
 
 ; Enables DPCM playback support.
-FAMISTUDIO_CFG_DPCM_SUPPORT   = 1
+FAMISTUDIO_CFG_DPCM_SUPPORT   = 0
 
 ; Must be enabled if you are calling sound effects from a different thread than the sound engine update.
 FAMISTUDIO_CFG_THREAD         = 1
@@ -181,7 +181,7 @@ FAMISTUDIO_USE_RELEASE_NOTES = 1
 ; Must be enabled if any song uses the volume track. The volume track allows manipulating the volume at the track level
 ; independently from instruments.
 ; More information at: https://famistudio.org/doc/pianoroll/#editing-volume-tracks-effects
-FAMISTUDIO_USE_VOLUME_TRACK      = 1
+FAMISTUDIO_USE_VOLUME_TRACK      = 0
 
 ; Must be enabled if any song uses slides on the volume track. Volume track must be enabled too.
 ; More information at: https://famistudio.org/doc/pianoroll/#editing-volume-tracks-effects
@@ -194,7 +194,7 @@ FAMISTUDIO_USE_PITCH_TRACK       = 1
 
 ; Must be enabled if any song uses slide notes. Slide notes allows portamento and slide effects.
 ; More information at: https://famistudio.org/doc/pianoroll/#slide-notes
-FAMISTUDIO_USE_SLIDE_NOTES       = 1
+FAMISTUDIO_USE_SLIDE_NOTES       = 0
 
 ; Must be enabled if any song uses slide notes on the noise channel too. 
 ; More information at: https://famistudio.org/doc/pianoroll/#slide-notes

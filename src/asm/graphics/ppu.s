@@ -46,37 +46,31 @@ _ppuLoadSprite:
 	asl a
 	asl a ; multiply A by 4
 
-
-	@calculateFinalDestination:
-		cmp oamshadowptr
-		beq @+
-		inc oamshadowptr
-		jmp @calculateFinalDestination
-
-	@:
+	clc
+	adc oamshadowptr
+	sta oamshadowptr
 	ldy #0
 
-	@copyArrayPointer:
-	lda (c_sp),y
-	sta spriteptr,y
-	iny
-	cpy #2
-	bne @copyArrayPointer
+	@copySpritePtr:
+		lda (c_sp),y
+		sta spriteptr,y
+		iny
+		lda (c_sp),y
+		sta spriteptr,y ; This is so fucking wasteful CPU cycle-wise but whatever
 
-	@copy:
-		ldy #0
-		@1:
-			lda (spriteptr),y
-			sta (oamshadowptr),y
-			iny
-			cpy #$04
-			bcc @1
+	dey
+	@copySpriteData:
+		lda (spriteptr),y
+		sta (oamshadowptr),y
+		iny
+		cpy #4
+		bcc @copySpriteData
 
 	jsr _resetOAMShadowOffset
 
 	@returnStackPointer:
-		clc
 		lda c_sp
+		clc
 		adc #2
 		sta c_sp
 		bcc @done

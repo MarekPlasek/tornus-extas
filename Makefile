@@ -10,15 +10,19 @@ c_sources := $(subst src/,,$(shell find src -name '*.c'))
 c_lib := $(subst lib/,,$(shell find lib -name '*.c'))
 
 s_sources := $(subst src/,,$(shell find src -name '*.s'))
-s_musicassets := $(subst Resources/music/,,$(shell find Resources/music -name '*.s'))
-s_nametables := $(subst Resources/Nametables,,$(shell find Resources/Nametables -name '*.s'))
+s_music := $(subst Resources/music/,,$(shell find Resources/music -name '*.s'))
+s_nametables := $(subst Resources/nametables/,,$(shell find Resources/nametables -name '*.s'))
+s_palettes := $(subst Resources/palettes/,,$(shell find Resources/palettes -name '*.s'))
+s_sfx := $(subst Resources/sfx/,,$(shell find Resources/sfx -name '*.s'))
 s_intermediate := $(patsubst %.c,build/%.s,$(c_sources))
 
 o_files_c := $(patsubst build/%.s,build/%.o,$(s_intermediate))
 o_files_s := $(patsubst %.s,build/%.o,$(s_sources))
-o_files_musicassets := $(patsubst %.s,build/assets/music/%.o,$(s_musicassets))
-o_files_nametables := $(patsubst %.s,build/assets/nametables/%.o,$(s_nametables))
-o_files := $(o_files_c) $(o_files_s) $(o_files_lib) $(o_files_nametables) $(o_files_musicassets)
+o_files_music := $(patsubst %.s,build/resources/music/%.o,$(s_music))
+o_files_nametables := $(patsubst %.s,build/resources/nametables/%.o,$(s_nametables))
+o_files_palettes := $(patsubst %.s,build/resources/palettes/%.o,$(s_palettes))
+o_files_sfx := $(patsubst %.s,build/resources/sfx/%.o,$(s_sfx))
+o_files := $(o_files_c) $(o_files_s) $(o_files_lib) $(o_files_music) $(o_files_nametables) $(o_files_palettes) $(o_files_sfx)
 
 .PHONY: default all
 
@@ -73,11 +77,22 @@ build/libraries/%.o: lib/%.s
 	$(AS) $(ASFLAGS) -o $@ $<
 
 # Music assets to object files
-build/assets/music/%.o: Resources/music/%.s
+build/resources/music/%.o: Resources/music/%.s
 	@mkdir -p $(dir $@)
 	$(AS) $(ASFLAGS) -o $@ $<
 
-build/assets/nametables/%.o: Resources/Nametables/%.s
+# Nametables to object files
+build/resources/nametables/%.o: Resources/nametables/%.s
+	@mkdir -p $(dir $@)
+	$(AS) $(ASFLAGS) -o $@ $<
+
+# Palettes to object files
+build/resources/palettes/%.o: Resources/palettes/%.s
+	@mkdir -p $(dir $@)
+	$(AS) $(ASFLAGS) -o $@ $<
+
+# SFX to object files
+build/resources/sfx/%.o: Resources/sfx/%.s
 	@mkdir -p $(dir $@)
 	$(AS) $(ASFLAGS) -o $@ $<
 

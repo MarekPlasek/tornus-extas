@@ -7,6 +7,7 @@ unsigned char plr_top[4];
 
 void main() {
 	extern unsigned char music_data_tornus_extas_music[];
+	extern unsigned short nametable_lookup[];
 
 	extern unsigned char player_x;
 	#pragma zpsym ("player_x");
@@ -22,6 +23,8 @@ void main() {
 
 	famistudio_init(FAMISTUDIO_PLATFORM_PAL, music_data_tornus_extas_music); 
 	famistudio_music_play(0);
+
+	ppuLoadNametable(nametable_lookup[1]);
 
 	while (1) {
 		pad = readJoypadOne();

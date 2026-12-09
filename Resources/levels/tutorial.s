@@ -1,4 +1,4 @@
-	.export lvl_tutorial
+	.export lvl_tutorial, _lvl_tutorial:=lvl_tutorial
 
 .segment "RODATA"
 

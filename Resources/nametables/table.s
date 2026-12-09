@@ -1,5 +1,5 @@
 	.import nt_testpattern, nt_tutorial
-	.export nametable_lookup
+	.export nametable_lookup, _nametable_lookup:=nametable_lookup
 
 .segment "RODATA"
 

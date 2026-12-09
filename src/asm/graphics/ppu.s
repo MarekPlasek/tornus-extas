@@ -128,26 +128,19 @@ _ppuSendNametablePacket:
 
 ; void ppuLoadNametable(unsigned short nametable_ptr);
 _ppuLoadNametable:
-	ldy #0
-	lda nametable_ptrs_ptr	
-	cmp #1
+	ldy nametable_ptrs_ptr	
+	cpy #1
 	beq @set_ptr_2
 	jmp @set_ptr_1
 
 	@set_ptr_1:
-		lda (c_sp),y
 		sta nametable_ptr_1
-		iny
-		lda (c_sp),y
-		sta nametable_ptr_1+1
+		stx nametable_ptr_1+1
 		jmp @done
 
 	@set_ptr_2:
-		lda (c_sp),y
 		sta nametable_ptr_2
-		iny
-		lda (c_sp),y
-		sta nametable_ptr_2+1
+		stx nametable_ptr_2+1
 		jmp @done
 
 	@done:

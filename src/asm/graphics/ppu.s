@@ -1,16 +1,19 @@
 	.import popa
 	.importzp c_sp, nmiRunning
-	.export _ppuWaitVsync, _ppuLoadSprite, _ppuWaitNmi, _ppuSendNametablePacket, ppuScroll
-	.exportzp oamshadowptr
+	.export _ppuWaitVsync, _ppuLoadSprite, _ppuWaitNmi, _ppuSendNametablePacket, _ppuLoadNametable, ppuScroll
+	.exportzp oamshadowptr, nametable_ptr_1, nametable_ptr_2
 
 .segment "ZEROPAGE"
-spriteptr: .res 2
-spriteindex: .res 1
-oamshadowptr: .res 2
-nametable_x: .res 1
-nametable_y: .res 1
-ppupacketstack: .res 2
-ppupacket_ptr: .res 1
+spriteptr:			.res 2
+spriteindex:		.res 1
+oamshadowptr:		.res 2
+nametable_ptr_1:	.res 2
+nametable_ptr_2:	.res 2
+nametable_ptrs_ptr:	.res 1
+nametable_x:		.res 1
+nametable_y:		.res 1
+ppupacketstack:		.res 2
+ppupacket_ptr:		.res 1
 
 .segment "CODE"
 ; void resetOAMShadowOffset();
@@ -119,6 +122,33 @@ _ppuSendNametablePacket:
 		sta c_sp
 		bcc @done
 		inc c_sp+1
+
+	@done:
+		rts
+
+; void ppuLoadNametable(unsigned short nametable_ptr);
+_ppuLoadNametable:
+	ldy #0
+	lda nametable_ptrs_ptr	
+	cmp #1
+	beq @set_ptr_2
+	jmp @set_ptr_1
+
+	@set_ptr_1:
+		lda (c_sp),y
+		sta nametable_ptr_1
+		iny
+		lda (c_sp),y
+		sta nametable_ptr_1+1
+		jmp @done
+
+	@set_ptr_2:
+		lda (c_sp),y
+		sta nametable_ptr_2
+		iny
+		lda (c_sp),y
+		sta nametable_ptr_2+1
+		jmp @done
 
 	@done:
 		rts

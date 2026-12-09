@@ -1,6 +1,6 @@
 	.import _readJoypadOne, famistudio_update, nt_testpattern
 	.export nmi
-	.importzp oamshadowptr, ppupacket_ptr, joypad_one 
+	.importzp oamshadowptr, ppupacket_ptr, joypad_one, nametable_ptr_1 
 	.exportzp nmiRunning
 
 .segment "ZEROPAGE"
@@ -41,13 +41,13 @@ nmi:
 	lda #06
 	sta $4014
 
-	; Test pattern drawing
-	lda #<nt_testpattern
+	; Background drawing
+	lda nametable_ptr_1
 	clc
 	adc nametableOffset
 	tay
 	
-	lda #>nt_testpattern
+	lda nametable_ptr_1+1
 	clc
 	adc nametableOffset+1
 	tax

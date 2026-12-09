@@ -10,6 +10,7 @@ c_sources := $(subst src/,,$(shell find src -name '*.c'))
 c_lib := $(subst lib/,,$(shell find lib -name '*.c'))
 
 s_sources := $(subst src/,,$(shell find src -name '*.s'))
+s_levels := $(subst Resources/levels/,,$(shell find Resources/levels -name '*.s'))
 s_music := $(subst Resources/music/,,$(shell find Resources/music -name '*.s'))
 s_nametables := $(subst Resources/nametables/,,$(shell find Resources/nametables -name '*.s'))
 s_palettes := $(subst Resources/palettes/,,$(shell find Resources/palettes -name '*.s'))
@@ -18,11 +19,12 @@ s_intermediate := $(patsubst %.c,build/%.s,$(c_sources))
 
 o_files_c := $(patsubst build/%.s,build/%.o,$(s_intermediate))
 o_files_s := $(patsubst %.s,build/%.o,$(s_sources))
+o_files_levels := $(patsubst %.s,build/resources/levels/%.o,$(s_levels))
 o_files_music := $(patsubst %.s,build/resources/music/%.o,$(s_music))
 o_files_nametables := $(patsubst %.s,build/resources/nametables/%.o,$(s_nametables))
 o_files_palettes := $(patsubst %.s,build/resources/palettes/%.o,$(s_palettes))
 o_files_sfx := $(patsubst %.s,build/resources/sfx/%.o,$(s_sfx))
-o_files := $(o_files_c) $(o_files_s) $(o_files_lib) $(o_files_music) $(o_files_nametables) $(o_files_palettes) $(o_files_sfx)
+o_files := $(o_files_c) $(o_files_s) $(o_files_lib) $(o_files_levels) $(o_files_music) $(o_files_nametables) $(o_files_palettes) $(o_files_sfx)
 
 .PHONY: default all
 
@@ -73,6 +75,11 @@ build/%.o: src/%.s
 
 # External assembly libraries to object files
 build/libraries/%.o: lib/%.s
+	@mkdir -p $(dir $@)
+	$(AS) $(ASFLAGS) -o $@ $<
+
+# Level data to object files
+build/resources/levels/%.o: Resources/levels/%.s
 	@mkdir -p $(dir $@)
 	$(AS) $(ASFLAGS) -o $@ $<
 

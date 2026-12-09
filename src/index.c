@@ -24,7 +24,7 @@ void main() {
 	famistudio_init(FAMISTUDIO_PLATFORM_PAL, music_data_tornus_extas_music); 
 	famistudio_music_play(0);
 
-	ppuLoadNametable(nametable_lookup[1]);
+	ppuLoadNametable(nametable_lookup[0]);
 
 	while (1) {
 		pad = readJoypadOne();

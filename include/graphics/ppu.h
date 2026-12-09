@@ -14,5 +14,6 @@
 
 	void __fastcall__ ppuLoadSprite(unsigned char* data, unsigned char index);
 	void __cdecl__ ppuSendNametablePacket(unsigned char* data);
+	void __fastcall__ ppuLoadNametable(unsigned short nametable_ptr);
 	void __fastcall__ resetOAMShadowOffset();
 #endif

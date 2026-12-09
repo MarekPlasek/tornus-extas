@@ -1,3 +1,4 @@
+	.import nt_testpattern, nt_tutorial
 	.export nametable_lookup
 
 .segment "RODATA"

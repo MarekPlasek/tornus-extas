@@ -1,24 +1,31 @@
-	.export lvl_tutorial, _lvl_tutorial:=lvl_tutorial
+	.import start
+	.export lvl_tutorial_info, _lvl_tutorial_info:=lvl_tutorial_info
+	.export lvl_tutorial_nametable_data, _lvl_tutorial_nametable_data:=lvl_tutorial_nametable_data
+	.export lvl_tutorial_palette_data, _lvl_tutorial_palette_data:=lvl_tutorial_palette_data
 
 .segment "RODATA"
 
-lvl_tutorial:
-	@level_data_size:
-		.byte $0A
-
+lvl_tutorial_info:
 	@player_info:
-		.byte $D0, $10 ; Y, X player position
+		.word $00D0 ; Y player position
+		.word $0010 ; X player position
 
-	@nametable_info:
-	.byte $01 ; Nametable count
-	
-	@nametables:
-	.byte $02 ; Tutorial nametable
-	
-	@collider_info:
-		.byte $01 ; Collider count
+	@map_info:
+	.word $0C00 ; map width
+	.word $00F0 ; map height
+
+	@runtime_function:
+		.word start
 		
-	@collider_data:
-		.byte $00 ; collider ID
-		.byte $D8, $00 ; Y, X position
-		.byte $08, $FF ; Y, X width
+	@nametable_data_ptr:
+		.word lvl_tutorial_nametable_data
+
+	@palette_data_ptr:
+		.word lvl_tutorial_palette_data
+
+lvl_tutorial_nametable_data:
+	.byte $01 ; Tutorial nametable
+
+lvl_tutorial_palette_data:
+	.incbin "../palettes/fallback/fallback_bg.pal"
+	.incbin "../palettes/fallback/fallback_spr.pal"

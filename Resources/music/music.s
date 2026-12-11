@@ -2,6 +2,8 @@
 ; Required flags for Tornus Extas Music:
 ; FAMISTUDIO_USE_RELEASE_NOTES = 1
 
+.segment "RODATA"
+
 .export _music_data_tornus_extas_music:=music_data_tornus_extas_music
 
 music_data_tornus_extas_music:

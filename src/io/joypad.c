@@ -1,8 +1,8 @@
 #include "io/joypad.h"
 
-unsigned char readJoypadOne() {
-	extern unsigned char joypad_one;
-	#pragma zpsym ("joypad_one");
-	
+extern unsigned char joypad_one;
+#pragma zpsym ("joypad_one");
+
+unsigned char readJoypadOne() {	
 	return joypad_one;	
 }

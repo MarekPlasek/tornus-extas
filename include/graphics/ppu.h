@@ -1,5 +1,5 @@
-#ifndef _PPU_H
-	#define _PPU_H
+#ifndef _GRAPHICS_PPU_H
+	#define _GRAPHICS_PPU_H
 
 	#define PPU_CTRL (*(volatile unsigned char*)0x2000)
 	#define PPU_MASK (*(volatile unsigned char*)0x2001)

@@ -1,5 +1,5 @@
-#ifndef _SPRITE_H
-	#define _SPRITE_H
+#ifndef _GRAPHICS_SPRITE_H
+	#define _GRAPHICS_SPRITE_H
 
 	struct spriteOAM_s {
 		unsigned char y;
@@ -8,3 +8,4 @@
 		unsigned char x;
 	};
 	typedef struct spriteOAM_s SpriteOAM; 
+#endif

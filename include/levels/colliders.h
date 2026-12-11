@@ -1,5 +1,5 @@
-#ifndef _COLLIDERS_H
-	#define _COLLIDERS_H
+#ifndef _LEVELS_COLLIDERS_H
+	#define _LEVELS_COLLIDERS_H
 
 	struct collider_s {
 		unsigned char colliderID;

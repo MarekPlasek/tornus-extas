@@ -1,7 +1,7 @@
 #include "levels/colliders.h"
 
-#ifndef _LEVEL_H
-	#define _LEVEL_H
+#ifndef _LEVELS_LEVEL_H
+	#define _LEVELS_LEVEL_H
 
 	struct level_s {
 		unsigned char spawnX;

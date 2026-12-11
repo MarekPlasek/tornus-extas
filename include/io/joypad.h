@@ -1,5 +1,5 @@
-#ifndef _JOYPAD_H
-	#define _JOYPAD_H
+#ifndef _IO_JOYPAD_H
+	#define _IO_JOYPAD_H
 	
 	#define JOYPAD_ONE (*(volatile unsigned char*)0x4016)
 

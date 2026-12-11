@@ -147,8 +147,6 @@ letsRoll:
 
 .include "../../../lib/famistudio/famistudio_ca65.s"
 
-.segment "RAM"
-
 ; The MIT License (MIT)
 ; Copyright (c) 2018 Doug Fraker
 ; www.nesdoug.com
